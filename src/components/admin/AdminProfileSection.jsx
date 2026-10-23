@@ -1,7 +1,6 @@
 import { User, LogOut, Settings } from 'lucide-react';
-import { useState } from 'react';
 
-const AdminProfileSection = ({ user, loading }) => {
+const AdminProfileSection = ({ user, loading, onLogout }) => {
     
     // Pendant le chargement
     if (loading) {
@@ -62,7 +61,12 @@ const AdminProfileSection = ({ user, loading }) => {
                         <button className='p-2 hover:bg-gray-100 cursor-pointer rounded-lg transition-colors group'>
                             <Settings className='w-4 h-4 text-gray-500 group-hover:text-orange-500' />
                         </button>
-                        <button className='p-2 hover:bg-red-50 rounded-lg cursor-pointer transition-colors group'>
+                        <button
+                            onClick={() => onLogout && onLogout()}
+                            title='Se déconnecter'
+                            aria-label='Se déconnecter'
+                            className='p-2 hover:bg-red-50 rounded-lg cursor-pointer transition-colors group'
+                        >
                             <LogOut className='w-4 h-4 text-gray-500 group-hover:text-red-500' />
                         </button>
                     </div>

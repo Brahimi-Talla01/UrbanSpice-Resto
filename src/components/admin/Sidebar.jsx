@@ -14,7 +14,7 @@ import { useAuth } from '../../contexts/StoreContext';
 
 const Sidebar = () => {
   // Recuperation de l'utilisateur depuis le context
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const links = [
     { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
     { name: 'Menus', path: '/admin/menu', icon: Utensils },
@@ -106,7 +106,7 @@ const Sidebar = () => {
 
       </div>
 
-      <AdminProfileSection user={user} loading={loading}/>
+      <AdminProfileSection user={user} loading={loading} onLogout={logout} />
 
     </div>
   );
