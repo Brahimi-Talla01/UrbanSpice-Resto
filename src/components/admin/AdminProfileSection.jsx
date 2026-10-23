@@ -3,7 +3,7 @@
 // profil : nom, email, mot de passe via user→update) + déconnexion.
 // Après sauvegarde, le StoreContext est mis à jour directement (setUser) :
 // la modification est visible INSTANTANÉMENT, sans rafraîchir la page.
-import { User, LogOut, Settings, Save, X } from 'lucide-react';
+import { User, LogOut, Settings, Save, X, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../contexts/StoreContext';
 import { updateProfile } from '../../../services/api';
@@ -13,6 +13,7 @@ const AdminProfileSection = ({ user, loading, onLogout }) => {
     const { setUser } = useAuth();
     const [showSettings, setShowSettings] = useState(false);
     const [saving, setSaving] = useState(false);
+    const [showPassword, setShowPassword] = useState(false); // affichage du mdp
     const [form, setForm] = useState({ name: '', email: '', password: '' });
 
     // Ouvre le modal pré-rempli avec les données actuelles
@@ -22,6 +23,7 @@ const AdminProfileSection = ({ user, loading, onLogout }) => {
             email: user?.email_user || user?.email || '',
             password: ''
         });
+        setShowPassword(false);
         setShowSettings(true);
     };
 
@@ -193,15 +195,26 @@ const AdminProfileSection = ({ user, loading, onLogout }) => {
                                 <label htmlFor='profile-password' className='block text-sm font-medium text-gray-700 mb-1'>
                                     Nouveau mot de passe (optionnel)
                                 </label>
-                                <input
-                                    id='profile-password'
-                                    name='password'
-                                    type='password'
-                                    value={form.password}
-                                    onChange={handleChange}
-                                    placeholder='Laisser vide pour ne pas changer'
-                                    className='w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 outline-none transition-colors'
-                                />
+                                <div className='relative'>
+                                    <input
+                                        id='profile-password'
+                                        name='password'
+                                        type={showPassword ? 'text' : 'password'}
+                                        value={form.password}
+                                        onChange={handleChange}
+                                        placeholder='Laisser vide pour ne pas changer'
+                                        className='w-full px-3 py-2 pr-10 border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 outline-none transition-colors'
+                                    />
+                                    <button
+                                        type='button'
+                                        onClick={() => setShowPassword((v) => !v)}
+                                        aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                                        title={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                                        className='absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 cursor-pointer'
+                                    >
+                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                    </button>
+                                </div>
                             </div>
                         </div>
 

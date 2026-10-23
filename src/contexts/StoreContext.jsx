@@ -256,7 +256,8 @@ const StoreContextProvider = (props) => {
     const refreshUser = async () => {
         try {
             const data = await authAPI.check();
-            if (data.success && data.user) {
+            // auth→check renvoie `authenticated` (pas `success`)
+            if (data.authenticated && data.user) {
                 setUser(data.user);
             } else {
                 setUser(null);
@@ -291,12 +292,16 @@ const StoreContextProvider = (props) => {
     const Login = async (email, password) => {
         try {
             const data = await authAPI.login(email, password);
-            
-            if (data.success && data.user) {
+
+            // La réponse de login n'a PAS de champ `success` (uniquement
+            // `message` + `user`) : c'est `user` qui fait foi. Sans ce fix,
+            // setUser n'était jamais appelé → nom absent jusqu'au
+            // rafraîchissement et /admin rejeté vers l'accueil (AdminRoute).
+            if (data.user) {
                 setUser(data.user);
                 localStorage.setItem('user', JSON.stringify(data.user));
-                
-                toast.success(`Bienvenue ${data.user.nom_user || data.user.email}`);
+
+                toast.success(`Bienvenue ${data.user.nom_user || data.user.email_user || ''}`);
             }
             
             return data;
