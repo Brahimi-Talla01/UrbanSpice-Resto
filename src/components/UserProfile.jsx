@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect, useContext } from 'react';
 import { User, Settings, LogOut, Edit3, Check, X, Mail, Lock } from 'lucide-react';
-import { getAllUser, getUserProfil, updateProfile, logout } from '../../services/api';
+import { updateProfile, logout } from '../../services/api';
 import { StoreContext } from '../contexts/StoreContext';
 import { useNavigate } from 'react-router-dom';
 
-const UserProfileToggle = ({ user, onLogout, onUpdateUser }) => {
+const UserProfileToggle = ({ user, onUpdateUser }) => {
   const {refreshUser} = useContext(StoreContext);
   const [isOpen, setIsOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -25,7 +25,6 @@ const UserProfileToggle = ({ user, onLogout, onUpdateUser }) => {
 
   const navigate = useNavigate();
 
-  const [showPassword, setShowPassword] = useState(false);
   const dropdownRef = useRef(null);
 
   // Fermer le dropdown si on clique en dehors
@@ -63,28 +62,23 @@ const UserProfileToggle = ({ user, onLogout, onUpdateUser }) => {
         setIsEditing(false)
       }
 
+      // Mise à jour du StoreContext (parent Navbar) → affichage
+      // rafraîchi immédiatement, sans recharger la page.
       onUpdateUser(response.user)
-      //Effacer le message apres 3 second
-      // setTimeout(() => {
-      //   setMessage({type: '', text: ''});
-      // }, 3000);
-
-      //setIsEditing(false);
-      setShowPassword(false);
       alert('Profil mis à jour avec succès !');
     } catch (error) {
       console.error('Erreur lors de la mise à jour:', error);
+      alert(error.message || 'Erreur lors de la mise à jour');
     }
   };
 
   const handleCancelEdit = () => {
     setEditedUser({
-      nom_user: user?.nom_user || '',
-      email_user: user?.email_user || '',
+      name: user?.name || user?.nom_user || '',
+      email: user?.email || user?.email_user || '',
       password: ''
     });
     setIsEditing(false);
-    setShowPassword(false);
   };
 
 
@@ -107,7 +101,7 @@ const UserProfileToggle = ({ user, onLogout, onUpdateUser }) => {
 
   const getInitials = (name) => {
 
-    const userName = user?.name || user?.nom_user || '';
+    const userName = name || user?.name || user?.nom_user || '';
 
     if (!userName || typeof userName !== 'string') {
       return 'U';
@@ -264,46 +258,24 @@ const UserProfileToggle = ({ user, onLogout, onUpdateUser }) => {
   );
 };
 
-// Composant de démonstration
-const UserProfile = ({user}) => {
-  // const [user, setUser] = useState(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
-
-  const handleUpdateUser = async (updatedData) => {
-    // Simuler un appel API
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        setUser(prevUser => ({
-          ...prevUser,
-          nom_user: user?.nom_user || '',
-          email_user: user?.email_user || '',
-          password: ''
-        }));
-        resolve();
-      }, 1000);
-    });
-  };
-
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setUser(null);
-  };
+// Wrapper : délègue au toggle. onUpdateUser vient du parent (Navbar) et
+// met à jour le StoreContext → le profil est rafraîchi SANS recharger la
+// page. (L'ancien code « simulait » la mise à jour avec un setUser qui
+// n'existait pas ici : ReferenceError avalée → contexte jamais mis à jour.)
+const UserProfile = ({ user, onUpdateUser }) => {
+  if (!user) {
+    return <div className="text-gray-500">Utilisateur déconnecté</div>;
+  }
 
   return (
       <div className="">
         {/* Header avec le toggle utilisateur */}
         <div className="bg-white rounded-full border border-gray-100 mb-0">
           <div className="flex items-center justify-between">
-            
-            {isLoggedIn && user ? (
-              <UserProfileToggle 
-                user={user}
-                onLogout={handleLogout}
-                onUpdateUser={handleUpdateUser}
-              />
-            ) : (
-              <div className="text-gray-500">Utilisateur déconnecté</div>
-            )}
+            <UserProfileToggle
+              user={user}
+              onUpdateUser={onUpdateUser}
+            />
           </div>
         </div>
 
