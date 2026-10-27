@@ -1,9 +1,8 @@
 // services/menuApi.js
 
 // ✅ BUG 1 CORRIGÉ : URL pointait vers /controllers au lieu de /backend
-// AVANT : http://localhost/Urbanspice-Resto/backend/controllers
-// APRÈS : http://localhost/UrbanSpice-Resto/backend
-const API_BASE_URL = "http://localhost/UrbanSpice-Resto/backend";
+// URL de l'API : VITE_API_URL (.env.production en prod, repli localhost en dev)
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost/UrbanSpice-Resto/backend";
 
 const defaultOptions = {
     credentials: 'include',

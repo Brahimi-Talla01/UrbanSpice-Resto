@@ -1,7 +1,7 @@
 // services/api.js - Version corrigée avec index centralisé
 
 // ✅ CHANGEMENT IMPORTANT: Utiliser index.php au lieu des contrôleurs directs
-const API_BASE_URL = 'http://localhost/UrbanSpice-Resto/backend';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost/UrbanSpice-Resto/backend';
 
 // Configuration par défaut pour fetch
 const defaultOptions = {

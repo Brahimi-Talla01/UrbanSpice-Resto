@@ -4,7 +4,7 @@
 // Même format que les autres services (cartApi, statsApi) :
 // credentials pour la session, contrôle du Content-Type, erreurs normalisées.
 
-const API_BASE_URL = 'http://localhost/UrbanSpice-Resto/backend';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost/UrbanSpice-Resto/backend';
 
 const defaultOptions = {
     credentials: 'include',

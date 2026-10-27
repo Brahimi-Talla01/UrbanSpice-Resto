@@ -3,7 +3,7 @@
 // Favoris côté serveur (module=favori, garde « auth »).
 // La session HTTP porte l'identité : aucun id_user n'est envoyé.
 
-const API_BASE_URL = "http://localhost/UrbanSpice-Resto/backend";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost/UrbanSpice-Resto/backend";
 
 const defaultOptions = {
     credentials: 'include',

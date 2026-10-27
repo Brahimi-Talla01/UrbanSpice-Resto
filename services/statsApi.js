@@ -1,5 +1,5 @@
 // frontend/services/statsApi.js — Statistiques du dashboard admin
-const API_BASE_URL = 'http://localhost/UrbanSpice-Resto/backend';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost/UrbanSpice-Resto/backend';
 
 const defaultOptions = {
     credentials: 'include',

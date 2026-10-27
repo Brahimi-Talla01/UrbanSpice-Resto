@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost/UrbanSpice-Resto/backend';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost/UrbanSpice-Resto/backend';
 
 // Configuration par défaut pour fetch
 const defaultOptions = {
@@ -60,7 +60,7 @@ const apiCall = async (module, action, options = {}) => {
     export const toggleService = async (id_service) => {
         try {
             const response = await fetch(
-                `http://localhost/UrbanSpice-Resto/backend/index.php?module=service&action=toggle`,
+                `${API_BASE_URL}/index.php?module=service&action=toggle`,
                 {
                     method: 'POST',
                     credentials: 'include',

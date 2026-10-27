@@ -1,0 +1,11 @@
+# Fallback SPA pour react-router (BrowserRouter) :
+# toute route inconnue (ex. /admin, /suivi/<jeton>) renvoie vers index.html,
+# sinon Apache renverrait 404 sur un rafraîchissement en profondeur.
+# (Les appels API vers /backend/... ne sont pas impactés : index.php existe.)
+
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]

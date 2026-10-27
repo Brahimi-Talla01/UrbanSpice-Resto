@@ -218,7 +218,7 @@ const StoreContextProvider = (props) => {
         const verifySession = async () => {
             try {
                 const response = await fetch(
-                    'http://localhost/UrbanSpice-Resto/backend/index.php?module=auth&action=check',
+                    `${import.meta.env.VITE_API_URL || 'http://localhost/UrbanSpice-Resto/backend'}/index.php?module=auth&action=check`,
                     {
                         method: 'GET',
                         credentials: 'include',
