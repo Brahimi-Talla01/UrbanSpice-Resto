@@ -52,6 +52,11 @@ function App() {
             (le backend renvoie déjà 401/403 via AuthMiddleware) */}
         <Route path="/admin" element={<AdminRoute><AdminLayout><Layout /></AdminLayout></AdminRoute>} > 
           <Route index element={<Dashboard />} />
+          {/* Alias : /admin/statistiques est l'adresse utilisée pour consulter
+              les statistiques, qui sont affichées par le Dashboard. Sans
+              cette route, React Router journalisait « No routes matched » et
+              la page restait blanche. */}
+          <Route path='statistiques' element={<Dashboard />} />
           <Route path='menu' element={<FoodMenu />} />
           <Route path='commande' element={<Order />} />
           <Route path='reservation' element={<BookATable />} />
