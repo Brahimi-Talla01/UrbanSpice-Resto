@@ -53,7 +53,7 @@ const AdminForm = () => {
                 setPrice(editingItem.price || 0);
                 setCurrency(editingItem.currency || "XAF");
                 setCategory(editingItem.category || "");
-                setIsPublished(editingItem.is_published === 1);
+                setIsPublished(Number(editingItem.is_published) === 1);
             } 
             else if (formType === "service") {
                 setIsActived(editingItem.is_actived === 1);
@@ -129,17 +129,24 @@ const AdminForm = () => {
             let response;
             
             if (formType === "menu") {
-                const formData = new FormData();
-                formData.append("title", title);
-                formData.append("description", description);
-                formData.append("price", price);
-                formData.append("currency", currency);
-                formData.append("category", category);
-                formData.append("is_published", isPublished ? 1 : 0);
-                if (image) formData.append("image", image);
-                if (editingItem) formData.append("id_menu", editingItem.id_menu || editingItem.id);
+                // menuApi construit lui-même son FormData à partir d'un objet :
+                // lui passer un FormData envoyait littéralement "undefined"
+                // comme titre, catégorie, prix et identifiant.
+                const menuData = {
+                    id_menu:      editingItem ? (editingItem.id_menu || editingItem.id) : undefined,
+                    title:        title.trim(),
+                    description:  description.trim(),
+                    price:        Number(price) || 0,
+                    currency:     currency || "XAF",
+                    category:     category,
+                    // La note n'est pas éditable ici : on conserve celle du menu
+                    // existant, sinon la mise à jour la remettrait à 0.
+                    rating:       editingItem ? (Number(editingItem.rating) || 0) : 0,
+                    image:        image,
+                    is_published: isPublished,
+                };
 
-                response = editingItem ? await updateMenu(formData) : await createMenu(formData);
+                response = editingItem ? await updateMenu(menuData) : await createMenu(menuData);
                 if (response.success && fetchMenus) await fetchMenus();
             } 
             else if (formType === "service") {
