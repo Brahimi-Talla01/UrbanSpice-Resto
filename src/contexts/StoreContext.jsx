@@ -14,6 +14,14 @@ export const StoreContext = createContext();
 const CART_STORAGE_KEY = 'urbanspice_cart';
 const FAVORITES_STORAGE_KEY = 'urbanspice_favorites';
 
+// Panier et favoris cloisonnés par compte : le localStorage est commun à tous
+// les comptes du navigateur. Avec une clé unique, le panier et les favoris du
+// compte précédent restaient visibles après connexion d'un autre compte.
+//   - invité            → 'urbanspice_favorites' / 'urbanspice_cart'
+//   - compte connecté   → '..._u<id_user>'
+const scopedStorageKey = (baseKey, userId) =>
+    userId ? `${baseKey}_u${userId}` : baseKey;
+
 const loadStoredItems = (key) => {
     try {
         const stored = localStorage.getItem(key);
@@ -52,14 +60,33 @@ const StoreContextProvider = (props) => {
     // AdminRoute, qui redirigerait avant même la fin du vérif serveur.
     const [sessionChecked, setSessionChecked] = useState(false);
 
-    // Persister le panier et les favoris à chaque changement
+    // Identifiant du compte courant (null = visiteur non connecté)
+    const userId = user?.id_user ?? user?.id ?? null;
+    // Compte auquel appartiennent réellement `cartItems` et `heartItems`.
+    // Sert de garde : tant qu'il ne correspond pas au compte courant, on
+    // n'écrit rien dans la clé de ce compte (sinon le panier et les favoris du
+    // compte précédent y seraient recopiés avant même le chargement des siens).
+    const [storageOwner, setStorageOwner] = useState(null);
+
+    // Persister panier et favoris dans la clé du compte propriétaire des données
     useEffect(() => {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
-    }, [cartItems]);
+        if (storageOwner !== userId) return;
+        localStorage.setItem(scopedStorageKey(CART_STORAGE_KEY, userId), JSON.stringify(cartItems));
+    }, [cartItems, userId, storageOwner]);
 
     useEffect(() => {
-        localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(heartItems));
-    }, [heartItems]);
+        if (storageOwner !== userId) return;
+        localStorage.setItem(scopedStorageKey(FAVORITES_STORAGE_KEY, userId), JSON.stringify(heartItems));
+    }, [heartItems, userId, storageOwner]);
+
+    // Changement de compte (connexion, déconnexion, autre utilisateur) :
+    // on repart du panier et des favoris de CE compte — jamais de ceux laissés
+    // par le précédent.
+    useEffect(() => {
+        setCartItems(loadStoredItems(scopedStorageKey(CART_STORAGE_KEY, userId)));
+        setHeartItems(loadStoredItems(scopedStorageKey(FAVORITES_STORAGE_KEY, userId)));
+        setStorageOwner(userId);
+    }, [userId]);
 
     // ── Synchronisation serveur (table `favoris` / `panier`) ─────
     // À la connexion : on FUSIONNE l'état serveur dans l'état local
@@ -76,6 +103,10 @@ const StoreContextProvider = (props) => {
         }
 
         let cancelled = false;
+        // Repasser par « non synchronisé » le temps de la fusion : empêche le
+        // miroir local → serveur d'envoyer quoi que ce soit avant que l'état
+        // du compte courant ne soit chargé.
+        setServerSynced(false);
 
         const mergeFromServer = async () => {
             try {
@@ -86,7 +117,8 @@ const StoreContextProvider = (props) => {
 
                 if (cancelled) return;
 
-                // Favoris serveur → local (union)
+                // Favoris serveur → local (union avec les favoris déjà
+                // enregistrés pour CE compte uniquement)
                 const serverFavs = favRes?.success && Array.isArray(favRes.favorites)
                     ? favRes.favorites.map((fav) => String(fav.id_menu))
                     : [];
@@ -100,7 +132,8 @@ const StoreContextProvider = (props) => {
                     });
                 }
 
-                // Panier serveur → local (union : la quantité locale l'emporte)
+                // Panier serveur → local (union avec le panier déjà enregistré
+                // pour CE compte uniquement : la quantité locale l'emporte)
                 const serverItems = cartRes?.success && Array.isArray(cartRes.items)
                     ? cartRes.items
                     : [];

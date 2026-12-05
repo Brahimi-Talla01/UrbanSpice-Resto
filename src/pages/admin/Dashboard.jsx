@@ -328,7 +328,7 @@ const Dashboard = () => {
                 <div className='space-y-4'>
                   {topMenus.map((menu) => (
                     <div key={menu.id_menu} className='flex items-center gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors'>
-                      <div className='w-12 h-12 bg-orange-100 rounded-lg overflow-hidden flex items-center justify-center'>
+                      <div className='w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center'>
                         {menu.image_url ? (
                           <img src={menu.image_url} alt={menu.title} className='w-full h-full object-cover' />
                         ) : (

@@ -167,6 +167,24 @@ const Footer = () => {
                                     </Link>
                                 </li>
                             ))}
+
+                            {/* Suivi client — pages publiques (accès sans compte ni
+                                n° à retenir : la page retrouve la dernière
+                                réservation faite sur cet appareil). */}
+                            {[
+                                { name: 'Suivre ma réservation', to: '/suivi-reservation' },
+                                { name: 'Suivre ma commande', to: '/suivi' },
+                            ].map((link) => (
+                                <li key={link.to}>
+                                    <Link
+                                        to={link.to}
+                                        className='group text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center gap-2 py-1'
+                                    >
+                                        <div className="w-1 h-1 bg-yellow-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                        <span className="group-hover:translate-x-2 transition-transform duration-300">{link.name}</span>
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 

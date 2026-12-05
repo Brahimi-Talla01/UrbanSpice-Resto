@@ -106,6 +106,18 @@ const ReservationForm = () => {
             if (response.success) {
                 setReservationId(response.reservation_id);
                 setTrackingToken(response.tracking_token);
+                // Mémorise le jeton sur CET appareil : au retour sur
+                // /suivi-reservation, le client retrouve sa réservation sans
+                // avoir à recopier les 32 caractères.
+                try {
+                    localStorage.setItem('urbanspice_last_reservation', JSON.stringify({
+                        token: response.tracking_token,
+                        id: response.reservation_id,
+                        savedAt: new Date().toISOString(),
+                    }));
+                } catch {
+                    // Stockage indisponible (navigation privée) : non bloquant.
+                }
                 setShowSuccessPopup(true);
                 startCountdown();
             } else {

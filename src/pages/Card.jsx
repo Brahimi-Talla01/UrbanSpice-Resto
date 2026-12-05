@@ -109,9 +109,9 @@ const Card = () => {
                     <div className='flex flex-col md:flex-row items-start md:items-center gap-6'>
                       
                       {/* Image */}
-                      <div className='w-full md:w-54 h-40 overflow-hidden rounded-xl shadow-md'>
+                      <div className='w-full md:w-54 h-40 overflow-hidden rounded-xl shadow-md bg-gray-50 relative'>
                         {imageUrl ? (
-                          <img src={imageUrl} alt={item.title} className='w-full h-full object-cover hover:scale-110 transition-transform duration-500' />
+                          <img src={imageUrl} alt={item.title} className='w-full h-full object-cover' />
                         ) : (
                           <div className='w-full h-full bg-gray-100 flex items-center justify-center'>
                             <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

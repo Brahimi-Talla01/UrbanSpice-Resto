@@ -330,13 +330,17 @@ const OrderForm = () => {
 
             {/* Popup de confirmation de commande */}
             {showSuccessPopup && (
-                <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
-                    <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-in slide-in-from-bottom-10 duration-300">
+                // La carte est bornée à la hauteur visible de l'écran (dvh : tient
+                // compte des barres du navigateur mobile) et son corps défile : la
+                // popup ne déborde plus, quel que soit l'appareil (desktop, laptop,
+                // téléphone).
+                <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center overflow-y-auto overscroll-contain p-3 sm:p-4 animate-in fade-in duration-200">
+                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 duration-300">
                         
                         {/* Header de la popup */}
-                        <div className="bg-gradient-to-r from-green-500 to-green-600 p-4 text-white text-center">
+                        <div className="bg-gradient-to-r from-green-500 to-green-600 p-4 text-white text-center shrink-0">
                             <div className="flex justify-center mb-2">
-                                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center animate-bounce">
+                                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center animate-bounce">
                                     <CheckCircle size={32} className="text-white" />
                                 </div>
                             </div>
@@ -346,8 +350,9 @@ const OrderForm = () => {
                             </p>
                         </div>
                         
-                        {/* Corps de la popup */}
-                        <div className="p-6 text-center">
+                        {/* Corps de la popup : seule zone qui défile si le
+                            contenu est plus haut que l'écran. */}
+                        <div className="p-4 sm:p-6 text-center overflow-y-auto flex-1 min-h-0">
                             <p className="text-gray-800 font-medium mb-2">
                                 Merci d'avoir commandé chez <span className="font-bold text-yellow-600">UrbanSpice</span> ! 🍽️
                             </p>
@@ -421,7 +426,7 @@ const OrderForm = () => {
                         </div>
                         
                         {/* Footer de la popup : suivi de commande (feature n°6) + retour accueil */}
-                        <div className="bg-gray-50 p-4 flex gap-3">
+                        <div className="bg-gray-50 p-3 sm:p-4 flex flex-col sm:flex-row gap-2 sm:gap-3 shrink-0">
                             <button
                                 onClick={goToTracking}
                                 className="flex-1 px-4 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-lg hover:from-yellow-600 hover:to-orange-600 transition-colors cursor-pointer flex items-center justify-center gap-2"

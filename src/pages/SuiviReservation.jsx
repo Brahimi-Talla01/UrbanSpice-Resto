@@ -10,10 +10,25 @@ import { getReservationByToken } from '../../services/reservationApi';
 // retirés côté serveur), rafraîchissement auto toutes les 30 s.
 const TOKEN_REGEX = /^[a-f0-9]{32}$/i;
 
+// Jeton de la dernière réservation faite sur CET appareil (écrit par
+// ReservationForm). Permet d'afficher « Suivre ma réservation » sans que le
+// client ait à retaper le n° — il lui suffit d'ouvrir la page depuis le footer.
+const LAST_RESERVATION_KEY = 'urbanspice_last_reservation';
+
+const readLastReservation = () => {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(LAST_RESERVATION_KEY));
+        return TOKEN_REGEX.test(parsed?.token ?? '') ? parsed : null;
+    } catch {
+        return null; // stockage absent/illisible : page normale, sans rappel
+    }
+};
+
 const SuiviReservation = () => {
     const { token } = useParams();
     const navigate = useNavigate();
 
+    const [lastReservation] = useState(readLastReservation);
     const [reservation, setReservation] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -252,6 +267,32 @@ const SuiviReservation = () => {
                             Il figure dans la confirmation affichée après votre réservation (« N° de suivi »)
                             et dans votre lien de suivi.
                         </p>
+
+                        {/* Dernière réservation enregistrée par ce navigateur :
+                            accès en un clic, aucun n° à retenir ni à saisir. */}
+                        {lastReservation && (
+                            <div className='mt-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-left flex flex-wrap items-center justify-between gap-3'>
+                                <div>
+                                    <p className='text-xs uppercase tracking-wide text-gray-500'>
+                                        Dernière réservation sur cet appareil
+                                    </p>
+                                    <p className='text-sm font-semibold text-gray-900'>
+                                        Réservation #{lastReservation.id}
+                                    </p>
+                                    {lastReservation.savedAt && (
+                                        <p className='text-xs text-gray-500'>
+                                            Demandée le {new Date(lastReservation.savedAt).toLocaleDateString('fr-FR')}
+                                        </p>
+                                    )}
+                                </div>
+                                <Link
+                                    to={`/suivi-reservation/${lastReservation.token}`}
+                                    className='px-4 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white text-sm font-semibold rounded-lg transition-colors'
+                                >
+                                    Suivre ma réservation
+                                </Link>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

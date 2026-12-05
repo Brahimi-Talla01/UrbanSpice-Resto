@@ -347,7 +347,7 @@ const AdminForm = () => {
                                 {editingItem && <span className="text-xs text-gray-400 ml-2">(laisser vide pour garder l'image actuelle)</span>}
                             </label>
                             <input type="file" accept="image/*" onChange={handleImageChange} className="w-full border rounded-lg px-3 py-2" />
-                            {preview && <img src={preview} alt="Aperçu" className="w-28 h-28 object-cover rounded-lg mt-3" />}
+                            {preview && <img src={preview} alt="Aperçu" className="w-28 h-28 object-contain bg-gray-100 rounded-lg mt-3" />}
                         </div>
 
                     </form>

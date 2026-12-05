@@ -269,7 +269,7 @@ const AddMenuForm = () => {
                                     <img
                                         src={preview}
                                         alt="Aperçu"
-                                        className="w-28 h-28 object-cover rounded-lg border-2 border-gray-200 shadow-sm"
+                                        className="w-28 h-28 object-contain bg-gray-100 rounded-lg border-2 border-gray-200 shadow-sm"
                                     />
                                 </div>
                             )}

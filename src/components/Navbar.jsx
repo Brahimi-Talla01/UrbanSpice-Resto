@@ -358,13 +358,15 @@ const Navbar = () => {
                 )}
             </nav>
 
-            {/* Menu mobile sidebar */}
-            <div className={`fixed top-0 left-0 h-full w-80 bg-white shadow-2xl transform transition-transform duration-300 z-50 ${
+            {/* Menu mobile sidebar — colonne : en-tête fixe + contenu défilable,
+                pour que toutes les entrées (dont « Se connecter ») restent
+                accessibles sur les petits écrans. */}
+            <div className={`fixed top-0 left-0 h-[100dvh] max-h-[100dvh] w-[85vw] max-w-80 bg-white shadow-2xl transform transition-transform duration-300 z-50 flex flex-col ${
                 mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
                 }`}>
                 
                 {/* Header du menu mobile */}
-                <div className="flex justify-between items-center p-6 border-b border-gray-100 bg-gradient-to-r from-orange-50 to-yellow-50">
+                <div className="shrink-0 flex justify-between items-center p-6 border-b border-gray-100 bg-gradient-to-r from-orange-50 to-yellow-50">
                     <Link 
                         to='/' 
                         className='flex items-center gap-2 cursor-pointer'
@@ -382,6 +384,9 @@ const Navbar = () => {
                         <X className="w-5 h-5 text-gray-600" />
                     </button>
                 </div>
+
+                {/* Zone défilable : navigation + actions */}
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
 
                 {/* Navigation mobile */}
                 <nav className="py-4">
@@ -470,6 +475,7 @@ const Navbar = () => {
                         )
                     }
                     
+                </div>
                 </div>
             </div>
 

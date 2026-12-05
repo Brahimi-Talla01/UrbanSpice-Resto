@@ -81,12 +81,12 @@ const FoodList = ({ card, id }) => {
         <div className='w-full flex items-start flex-col justify-between rounded-lg shadow hover:scale-102 hover:shadow-2xl duration-300 bg-white overflow-hidden p-2 group'>
 
             {/* Image du plat */}
-            <div className='w-full h-40 rounded-md overflow-hidden relative bg-gray-100'>
+            <div className='w-full h-40 rounded-md overflow-hidden relative bg-gray-50'>
                 {imageUrl ? (
                     <img
                         src={imageUrl}
                         alt={card.title}
-                        className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+                        className='w-full h-full object-cover'
                     />
                 ) : (
                     <div className='w-full h-full flex flex-col items-center justify-center bg-gray-100 text-gray-400'>

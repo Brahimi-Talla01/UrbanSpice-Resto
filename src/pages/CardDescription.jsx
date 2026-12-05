@@ -87,11 +87,11 @@ const CardDescription = () => {
 
                         {/* Image du plat */}
                         <div className='relative group'>
-                            <div className='aspect-video lg:aspect-square rounded-md overflow-hidden bg-background-top-light'>
+                            <div className='relative aspect-video lg:aspect-square rounded-md overflow-hidden bg-background-top-light'>
                                 <img
                                     src={imageUrl}
                                     alt={mainDish.title}
-                                    className='w-full h-full object-cover md:object-contain group-hover:scale-105 transition-transform duration-500'
+                                    className='w-full h-full object-cover'
                                 />
                                 <div className='absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full text-sm font-medium text-gray-700'>
                                     {category}
